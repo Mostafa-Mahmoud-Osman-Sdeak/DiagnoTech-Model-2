@@ -31,7 +31,7 @@
   `python -m uvicorn main:app --app-dir deployment --host 0.0.0.0 --port 8000`
 - المكتبات بتتثبت تلقائيًا وقت النشر من `requirements.txt` اللي في جذر الريبو
   (لازم إعداد `SCM_DO_BUILD_DURING_DEPLOYMENT=1` يكون مفعّل في App Settings).
-- لينك المشروع العام: [هيتحط هنا بعد النشر على Azure]
+- لينك المشروع العام: https://diagnotech-model-2-b7cxe5hbgcd8c3e4.italynorth-01.azurewebsites.net
 - الـ API اللي في `deployment/` هو نقطة الربط الرسمية للفريق (front/back/
   chatbot/cloud)، وخطوات النشر في `docs/cloud_deploy_ar.md`.
 - ملحوظة: ملف `checkpoints/last_checkpoint.pth` (بتاع استكمال التدريب)
