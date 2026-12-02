@@ -40,7 +40,7 @@ every push to GitHub is published to Azure automatically.
   (App Service build automation / Oryx, `SCM_DO_BUILD_DURING_DEPLOYMENT=1`).
 - Startup command: `python -m uvicorn main:app --app-dir deployment --host 0.0.0.0 --port 8000`
 - `deployment/main.py` serves the API and the front-end page from the same URL.
-- API docs on the live site: `<azure-url>/docs`
+- API docs on the live site: `https://diagnotech-model-2-b7cxe5hbgcd8c3e4.italynorth-01.azurewebsites.net/docs`
 
 Details (Arabic): `docs/cloud_deploy_ar.md`.
 
