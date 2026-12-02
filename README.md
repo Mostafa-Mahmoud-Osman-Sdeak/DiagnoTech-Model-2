@@ -5,6 +5,8 @@ Part of the DiagnoTech graduation project. Research demo only — not a medical 
 
 **Test results:** macro ROC AUC 0.7900 · label accuracy 86.87% · macro F1 0.3124 (test set: 25,596 images)
 
+> **الـ API فين؟** افتح ملف [`API_HERE.md`](API_HERE.md) — فيه اللينك الحي، ومكان الـ API، وإزاي تغيّر فيه أو توصّل صفحتك بيه.
+
 ## Repository map — who edits what
 
 | Folder | What is inside | Who edits it |
