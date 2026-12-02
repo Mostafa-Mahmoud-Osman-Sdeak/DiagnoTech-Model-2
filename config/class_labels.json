@@ -1,0 +1,92 @@
+{
+  "findings": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Effusion",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pneumonia",
+    "Pneumothorax",
+    "Consolidation",
+    "Edema",
+    "Emphysema",
+    "Fibrosis",
+    "Pleural_Thickening",
+    "Hernia"
+  ],
+  "display_names": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Effusion",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pneumonia",
+    "Pneumothorax",
+    "Consolidation",
+    "Edema",
+    "Emphysema",
+    "Fibrosis",
+    "Pleural Thickening",
+    "Hernia"
+  ],
+  "explanations": {
+    "Atelectasis": {
+      "en": "Partial collapse or incomplete expansion of lung tissue.",
+      "ar": "انخماص جزئي أو عدم تمدد كامل لنسيج الرئة."
+    },
+    "Cardiomegaly": {
+      "en": "Enlarged cardiac silhouette on the X-ray.",
+      "ar": "تضخم في ظل القلب في صورة الأشعة."
+    },
+    "Effusion": {
+      "en": "Fluid accumulation in the pleural space around the lung.",
+      "ar": "تجمع سوائل في الغشاء المحيط بالرئة."
+    },
+    "Infiltration": {
+      "en": "Area of increased density suggesting substance within lung tissue.",
+      "ar": "منطقة كثافة زائدة تشير إلى ارتشاح داخل نسيج الرئة."
+    },
+    "Mass": {
+      "en": "A focal opacity larger than 3 cm.",
+      "ar": "عتامة موضعية يزيد حجمها عن 3 سم."
+    },
+    "Nodule": {
+      "en": "A small rounded opacity up to 3 cm.",
+      "ar": "عتامة صغيرة مستديرة حتى 3 سم."
+    },
+    "Pneumonia": {
+      "en": "Pattern consistent with lung infection or inflammation.",
+      "ar": "نمط يتوافق مع التهاب أو عدوى في الرئة."
+    },
+    "Pneumothorax": {
+      "en": "Air in the pleural space that may collapse the lung.",
+      "ar": "وجود هواء في الغشاء البلوري قد يسبب انكماش الرئة."
+    },
+    "Consolidation": {
+      "en": "Lung airspaces filled with fluid or cells.",
+      "ar": "امتلاء الحويصلات الهوائية بسوائل أو خلايا."
+    },
+    "Edema": {
+      "en": "Excess fluid within the lung tissue.",
+      "ar": "زيادة السوائل داخل نسيج الرئة."
+    },
+    "Emphysema": {
+      "en": "Over-inflated lungs with damaged air sacs.",
+      "ar": "فرط انتفاخ الرئة مع تلف الحويصلات الهوائية."
+    },
+    "Fibrosis": {
+      "en": "Scarring and thickening of lung tissue.",
+      "ar": "تندب وتليف في نسيج الرئة."
+    },
+    "Pleural_Thickening": {
+      "en": "Thickening of the pleural lining.",
+      "ar": "سماكة في الغشاء البلوري."
+    },
+    "Hernia": {
+      "en": "Abdominal content protruding into the chest, often hiatal.",
+      "ar": "بروز محتوى بطني إلى تجويف الصدر، غالبا فتق حجابي."
+    }
+  }
+}

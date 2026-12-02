@@ -1,0 +1,49 @@
+DiagnoTech – Model 2 Evaluation Report
+
+Methodology: thresholds tuned on validation, applied once to the independent test set (official NIH test_list.txt). Label-wise accuracy counts all 14 binary decisions per image; exact match requires all 14 correct.
+
+Overall metrics
+              loss  label_accuracy  exact_match  hamming_loss  macro_f1  micro_f1  weighted_f1  macro_auc  macro_pr_auc
+train       0.6054          0.9331       0.4915        0.0669    0.3331    0.3790       0.3811     0.8793        0.2832
+validation  0.7308          0.9329       0.4871        0.0671    0.2953    0.3549       0.3577     0.8195        0.2139
+test        1.0805          0.8687       0.2136        0.1313    0.3124    0.3794       0.3835     0.7900        0.2510
+
+Per-finding test metrics
+           finding  threshold   TP    TN   FP   FN  accuracy  precision  recall_sensitivity  specificity     f1  roc_auc  pr_auc  support
+       Atelectasis       0.69 1745 18076 4241 1534    0.7744     0.2915              0.5322       0.8100 0.3767   0.7546  0.3199     3279
+      Cardiomegaly       0.80  423 23796  731  646    0.9462     0.3666              0.3957       0.9702 0.3806   0.8706  0.3073     1069
+          Effusion       0.70 3243 15955 4983 1415    0.7500     0.3942              0.6962       0.7620 0.5034   0.8092  0.4728     4658
+      Infiltration       0.61 3977 12643 6841 2135    0.6493     0.3676              0.6507       0.6489 0.4698   0.6928  0.3884     6112
+              Mass       0.78  670 22227 1621 1078    0.8946     0.2924              0.3833       0.9320 0.3318   0.7797  0.2673     1748
+            Nodule       0.71  486 22307 1666 1137    0.8905     0.2258              0.2994       0.9305 0.2575   0.7185  0.2011     1623
+         Pneumonia       0.69   13 24884  157  542    0.9727     0.0765              0.0234       0.9937 0.0359   0.7032  0.0486      555
+      Pneumothorax       0.65 1416 20657 2274 1249    0.8624     0.3837              0.5313       0.9008 0.4456   0.8423  0.3771     2665
+     Consolidation       0.66 1022 17830 5951  793    0.7365     0.1466              0.5631       0.7498 0.2326   0.7344  0.1460     1815
+             Edema       0.81  391 22773 1898  534    0.9050     0.1708              0.4227       0.9231 0.2433   0.8418  0.1586      925
+         Emphysema       0.62  559 23098 1405  534    0.9242     0.2846              0.5114       0.9427 0.3657   0.8643  0.3125     1093
+          Fibrosis       0.69   65 24831  330  370    0.9727     0.1646              0.1494       0.9869 0.1566   0.8028  0.0950      435
+Pleural Thickening       0.69  348 22345 2108  795    0.8866     0.1417              0.3045       0.9138 0.1934   0.7475  0.1175     1143
+            Hernia       0.57   23 25498   12   63    0.9971     0.6571              0.2674       0.9995 0.3802   0.8976  0.3019       86
+
+Classification report
+                    precision    recall  f1-score   support
+
+       Atelectasis       0.29      0.53      0.38      3279
+      Cardiomegaly       0.37      0.40      0.38      1069
+          Effusion       0.39      0.70      0.50      4658
+      Infiltration       0.37      0.65      0.47      6112
+              Mass       0.29      0.38      0.33      1748
+            Nodule       0.23      0.30      0.26      1623
+         Pneumonia       0.08      0.02      0.04       555
+      Pneumothorax       0.38      0.53      0.45      2665
+     Consolidation       0.15      0.56      0.23      1815
+             Edema       0.17      0.42      0.24       925
+         Emphysema       0.28      0.51      0.37      1093
+          Fibrosis       0.16      0.15      0.16       435
+Pleural Thickening       0.14      0.30      0.19      1143
+            Hernia       0.66      0.27      0.38        86
+
+         micro avg       0.30      0.53      0.38     27206
+         macro avg       0.28      0.41      0.31     27206
+      weighted avg       0.31      0.53      0.38     27206
+       samples avg       0.22      0.33      0.24     27206

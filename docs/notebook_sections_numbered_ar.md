@@ -1,0 +1,26 @@
+# أقسام النوت بوك بالترقيم — DiagnoTech Model 2
+
+خريطة سريعة: كل رقم = قسم في النوت بوك، بيعمل إيه، وإيه اللي تقوله عنه.
+
+1. **Configuration** — هنا كل الإعدادات في مكان واحد (CONFIG): عدد الـ epochs ‏15، learning rate ‏0.0001، حجم الصورة 224، dropout ‏0.3. تقول: "كل الإعدادات متجمعة في dict واحد عشان أغير من مكان واحد."
+2. **Kaggle Environment Inspection** — هنا بيتأكد إن GPU متاح وبيختار batch size مناسب (طلع 64). تقول: "بنتأكد من البيئة الأول قبل ما نبدأ."
+3. **Dataset Discovery and Verification** — هنا بيقرأ ملف NIH ويلاقي كل الصور: 112,120 صورة من 30,805 مريض، وبيتأكد إن الصور بتفتح. تقول: "بنجهز الداتا وبنتحقق منها."
+4. **Patient-Level Splitting** — هنا التقسيم Train/Validation/Test على مستوى المريض، عشان نفس المريض ما يظهرش في مجموعتين. النتيجة: Train ‏77,988 وValidation ‏8,536 وTest ‏25,596. تقول: "التقسيم بالمريض عشان نمنع تسريب البيانات."
+5. **Exploratory Data Analysis** — هنا رسوم وإحصائيات عن توزيع الأمراض في الداتا (class balance). تقول: "بنشوف الداتا شكلها إيه قبل التدريب."
+6. **Preprocessing and Augmentation** — هنا تجهيز الصور: resize ‏224 وnormalize، وaugmentation خفيفة للتدريب بس (crop وaffine بسيط وتغيير إضاءة)، من غير قلب أفقي عشان اتجاه القلب مهم طبيًا. تقول: "الـ augmentation للتدريب فقط، والتقييم بصور ثابتة."
+7. **Imbalance strategy** — هنا حساب pos_weight عشان الأمراض النادرة ما تضيعش وسط الشائعة. تقول: "بنوازن تأثير الكلاسات النادرة في الـ loss."
+8. **Model: DenseNet121 Transfer Learning** — هنا بناء الموديل: DenseNet121 جاهز من ImageNet وآخر طبقة متغيرة لـ Dropout + Linear بـ 14 مخرج. تقول: "transfer learning، بنستفيد من أوزان جاهزة وبندرب رأس جديد."
+9. **Metrics** — هنا تعريف المقاييس: AUC وF1 وprecision وrecall لكل مرض. اختيار أحسن موديل بيكون بـ macro AUC مش accuracy. تقول: "في multi-label الـ accuracy لوحدها مضللة."
+10. **Training Loop with Checkpointing and Recovery** — هنا حلقة التدريب نفسها، وكل epoch بيحفظ checkpoint عشان لو الجلسة وقعت نكمل من مكاننا. التدريب كمل 15 epoch وأحسن epoch كان 11. تقول: "التدريب قابل للاستكمال من أي نقطة."
+11. **Preserving checkpoints between Kaggle sessions** — هنا شرح إزاي نحفظ الـ checkpoints وننقلها بين جلسات Kaggle. تقول: "عشان جلسة Kaggle محدودة الوقت."
+12. **Training Curves** — هنا رسم منحنيات الـ loss والـ AUC عبر الـ epochs. تقول: "بنشوف التدريب بيتحسن ولا بيحصل overfitting."
+13. **Threshold Optimisation and Test Evaluation** — هنا اختيار threshold لكل مرض من الـ Validation بس، وبعدين التقييم النهائي على Test: macro AUC ‏0.7900 وlabel accuracy ‏86.87%. تقول: "الـ thresholds من الـ validation فقط، والـ test لم يُلمس قبل التقييم."
+14. **Confusion Matrices** — هنا مصفوفة ارتباك 2×2 لكل مرض من الـ 14. تقول: "بنشوف كل مرض لوحده: صح كام وغلط كام."
+15. **ROC, Precision-Recall and Class-wise Plots** — هنا منحنيات ROC وPR ومقارنة أداء كل مرض. أقوى نتيجة Hernia ‏AUC 0.8976، وأضعفها Pneumonia ‏0.7032 عشان حالاتها قليلة في الداتا. تقول: "الأداء بيختلف حسب عدد حالات كل مرض."
+16. **Explainable AI – Grad-CAM** — هنا خرائط حرارية بتوضح الموديل بص على أنهي منطقة في الصورة. تقول: "أداة تفسير بصري، مش دليل طبي."
+17. **Restore exported state (safety)** — هنا خلية أمان: لو الكيرنل اتعاد تشغيله بترجع المتغيرات من الـ checkpoint. تقول: "حماية من ضياع الحالة لو الجلسة وقعت."
+18. **Model Export** — هنا تصدير اللي الـ deployment محتاجه: الأوزان والإعدادات والـ thresholds وأسماء الأمراض. تقول: "بنجهز الموديل للتشغيل بره النوت بوك."
+19. **Deployment Files** — هنا نسخ ملفات التشغيل (inference وAPI وStreamlit). تقول: "دي الملفات اللي بتشغل الموديل فعليًا."
+20. **Deployment Testing** — هنا 9 اختبارات تلقائية على كود التشغيل، وكلها نجحت. تقول: "اتأكدنا إن التشغيل شغال قبل التسليم."
+21. **Final Summary Report** — هنا التقرير النهائي بالأرقام كلها. تقول: "ملخص النتائج النهائية."
+22. **Packaging** — هنا تجميع المشروع كله في ZIP واحد للتسليم. تقول: "الملف النهائي الجاهز للتسليم."

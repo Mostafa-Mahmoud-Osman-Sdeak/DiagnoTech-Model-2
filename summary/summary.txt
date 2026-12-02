@@ -1,0 +1,40 @@
+DiagnoTech – Model 2 Summary
+
+dataset: NIH ChestX-ray14
+total_images: 112120
+patients: 30805
+num_findings: 14
+split_source: official NIH test_list.txt
+train_images: 77988
+validation_images: 8536
+test_images: 25596
+architecture: DenseNet121 (ImageNet) + Dropout + Linear(1024→14)
+epochs_run: 15
+best_epoch: 11
+stop_reason: completed all epochs
+batch_size: 64
+learning_rate: 0.0001
+weight_decay: 1e-05
+dropout: 0.3
+gpu: Tesla T4
+best_train_label_accuracy_history: 0.8562980148956134
+best_val_label_accuracy_history: 0.8788743473021824
+train_label_accuracy: 0.9330931864975563
+val_label_accuracy: 0.9328892756727808
+test_label_accuracy: 0.8687211171388387
+test_exact_match: 0.21362712923894359
+test_hamming_loss: 0.13127888286116135
+train_loss: 0.6053660446762177
+val_loss: 0.730838034347384
+test_loss: 1.080499367253131
+test_macro_f1: 0.31235904867914643
+test_micro_f1: 0.37942088252753775
+test_weighted_f1: 0.3834653262526831
+test_macro_roc_auc: 0.7899575238553123
+test_macro_pr_auc: 0.2509968757403079
+best_checkpoint: /kaggle/working/DiagnoTech_Model_2/checkpoints/best_model.pth
+training_duration_hours: 5.37
+deployment_tests: {'model_loading': True, 'prediction_execution': True, 'preprocessing_consistency': True, 'threshold_application': True, 'error_handling': True, 'api_health': True, 'api_predict': True, 'api_rejects_bad_input': True, 'streamlit_syntax': True}
+deployment_status: local deployment tested in notebook; cloud deployment not performed
+limitations: ['NIH labels were text-mined from reports (estimated label noise)', '224×224 resolution may miss small nodules', 'single-institution data; external validation required', 'Grad-CAM is qualitative, not localisation proof', 'not a medical device; research use only']
+future_work: ['higher resolution and larger backbones', 'external validation (CheXpert, MIMIC-CXR)', 'label-noise robust losses', 'model calibration and uncertainty estimation']

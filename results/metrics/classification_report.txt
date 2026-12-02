@@ -1,0 +1,21 @@
+                    precision    recall  f1-score   support
+
+       Atelectasis       0.29      0.53      0.38      3279
+      Cardiomegaly       0.37      0.40      0.38      1069
+          Effusion       0.39      0.70      0.50      4658
+      Infiltration       0.37      0.65      0.47      6112
+              Mass       0.29      0.38      0.33      1748
+            Nodule       0.23      0.30      0.26      1623
+         Pneumonia       0.08      0.02      0.04       555
+      Pneumothorax       0.38      0.53      0.45      2665
+     Consolidation       0.15      0.56      0.23      1815
+             Edema       0.17      0.42      0.24       925
+         Emphysema       0.28      0.51      0.37      1093
+          Fibrosis       0.16      0.15      0.16       435
+Pleural Thickening       0.14      0.30      0.19      1143
+            Hernia       0.66      0.27      0.38        86
+
+         micro avg       0.30      0.53      0.38     27206
+         macro avg       0.28      0.41      0.31     27206
+      weighted avg       0.31      0.53      0.38     27206
+       samples avg       0.22      0.33      0.24     27206

@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>DiagnoTech — Model 2 · Chest X-ray Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* =====================================================================
+   ★★★  UI / UX  EDIT  ZONE  —  DESIGN TOKENS  ★★★
+   =====================================================================
+   Dear designer: EVERYTHING visual on this page is controlled from
+   this one block. Change a value here and the whole page follows.
+   You do NOT need to read or touch any other CSS — and you never
+   need to touch Python or the AI model. This page is pure
+   HTML + CSS + JavaScript and only talks to the API over HTTP.
+   ===================================================================== */
+:root{
+  /* ---- Brand colors (navy / teal medical palette) ---- */
+  --color-navy:        #0b2a4a;   /* headings, header band            */
+  --color-navy-deep:   #071e36;   /* header gradient end              */
+  --color-teal:        #0e7c7b;   /* primary actions, accents         */
+  --color-teal-dark:   #0a5f5e;   /* primary action hover             */
+  --color-teal-soft:   #e3f2f1;   /* soft teal backgrounds            */
+  --color-bg:          #f4f7fa;   /* page background                  */
+  --color-surface:     #ffffff;   /* cards / panels                   */
+  --color-border:      #d7e0ea;   /* card & input borders             */
+  --color-text:        #16283c;   /* main text                        */
+  --color-text-muted:  #5a6f84;   /* secondary text                   */
+  --color-success:     #177245;   /* "detected" badge                 */
+  --color-success-bg:  #e2f3e9;
+  --color-neutral:     #5a6f84;   /* "not detected" badge             */
+  --color-neutral-bg:  #e9eef3;
+  --color-warning:     #9a6700;   /* guidance box                     */
+  --color-warning-bg:  #fdf3d8;
+  --color-danger:      #b3261e;   /* errors                           */
+  --color-danger-bg:   #fdecea;
+  --color-info-bg:     #e8f0fa;   /* message banner                   */
+
+  /* ---- Typography ---- */
+  --font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm:   0.875rem;
+  --font-size-lg:   1.125rem;
+  --font-size-xl:   1.5rem;
+  --line-height:    1.65;
+
+  /* ---- Spacing scale ---- */
+  --space-xs: 0.375rem;
+  --space-sm: 0.625rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+
+  /* ---- Shape & depth ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(11, 42, 74, 0.08);
+  --shadow-pop:  0 10px 30px rgba(11, 42, 74, 0.16);
+
+  /* ---- Layout ---- */
+  --content-max-width: 960px;
+  --dropzone-min-height: 220px;
+}
+/* Dark mode: designers can retune the same tokens here. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --color-navy:        #dcebf7;
+    --color-navy-deep:   #0a1626;
+    --color-teal:        #2bb3a3;
+    --color-teal-dark:   #57c7b8;
+    --color-teal-soft:   #123330;
+    --color-bg:          #0b1420;
+    --color-surface:     #12202f;
+    --color-border:      #27405a;
+    --color-text:        #e6eef6;
+    --color-text-muted:  #9db2c6;
+    --color-success:     #5fd598;
+    --color-success-bg:  #143527;
+    --color-neutral:     #9db2c6;
+    --color-neutral-bg:  #1c2f45;
+    --color-warning:     #f0c35c;
+    --color-warning-bg:  #3a2f10;
+    --color-danger:      #ff9d97;
+    --color-danger-bg:   #3d1714;
+    --color-info-bg:     #16294a;
+    --shadow-card: 0 2px 10px rgba(0,0,0,0.4);
+    --shadow-pop:  0 10px 30px rgba(0,0,0,0.55);
+  }
+}
+/* ==================== END OF DESIGN TOKENS ==================== */
+
+/* =====================================================================
+   SECTION: Base
+   ===================================================================== */
+*{ box-sizing: border-box; }
+html{ font-size: var(--font-size-base); }
+body{
+  margin: 0;
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+button, input, select{ font: inherit; }
+button{ min-height: 44px; }
+:focus-visible{ outline: 3px solid var(--color-teal); outline-offset: 2px; border-radius: var(--radius-sm); }
+.visually-hidden{
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.container{ max-width: var(--content-max-width); margin-inline: auto; padding-inline: var(--space-md); }
+
+/* =====================================================================
+   SECTION: Header
+   ===================================================================== */
+.site-header{
+  background: linear-gradient(135deg, var(--color-navy), var(--color-navy-deep));
+  color: #fff;
+  padding-block: var(--space-lg);
+}
+@media (prefers-color-scheme: dark){
+  .site-header{ background: var(--color-surface); color: var(--color-text); border-bottom: 1px solid var(--color-border); }
+}
+.header-row{ display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-md); justify-content: space-between; }
+.brand h1{ margin: 0; font-size: var(--font-size-xl); font-weight: 700; letter-spacing: 0.2px; }
+.brand p{ margin: var(--space-xs) 0 0; opacity: 0.85; font-size: var(--font-size-sm); max-width: 46ch; }
+.header-actions{ display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.lang-toggle{
+  background: transparent; color: inherit; border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md);
+  cursor: pointer; font-weight: 600; min-width: 96px;
+}
+.lang-toggle:hover{ opacity: 0.85; }
+.status-pill{
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm); font-weight: 600; min-height: 44px;
+  background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+}
+@media (prefers-color-scheme: dark){
+  .status-pill{ background: var(--color-teal-soft); color: var(--color-text); border-color: var(--color-border); }
+}
+.status-dot{ width: 10px; height: 10px; border-radius: 50%; background: #c8d2dd; flex: none; }
+.status-pill[data-state="ok"]   .status-dot{ background: #35d07f; }
+.status-pill[data-state="warn"] .status-dot{ background: #f5b93f; }
+.status-pill[data-state="down"] .status-dot{ background: #ff6f66; }
+.status-retry{
+  background: transparent; color: inherit; border: none; cursor: pointer;
+  text-decoration: underline; font-size: var(--font-size-sm); padding: var(--space-xs);
+}
+
+/* =====================================================================
+   SECTION: Panels (shared card shell)
+   ===================================================================== */
+.panel{
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg);
+  margin-block: var(--space-lg);
+}
+.panel h2{ margin: 0 0 var(--space-xs); font-size: var(--font-size-lg); color: var(--color-navy); }
+.panel .panel-hint{ margin: 0 0 var(--space-md); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+/* =====================================================================
+   SECTION: Upload
+   ===================================================================== */
+.dropzone{
+  border: 2px dashed var(--color-teal);
+  border-radius: var(--radius-md);
+  background: var(--color-teal-soft);
+  min-height: var(--dropzone-min-height);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-sm); text-align: center;
+  padding: var(--space-lg); cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.dropzone:hover, .dropzone:focus-visible{ background: var(--color-info-bg); }
+.dropzone.drag-over{ border-color: var(--color-navy); background: var(--color-info-bg); box-shadow: var(--shadow-pop); }
+.dropzone-icon{ width: 52px; height: 52px; color: var(--color-teal); }
+.dropzone-title{ font-weight: 700; font-size: var(--font-size-lg); color: var(--color-navy); margin: 0; }
+.dropzone-sub{ margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.file-meta{ display: none; margin-top: var(--space-md); align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.file-meta.show{ display: flex; }
+.file-thumb{
+  width: 84px; height: 84px; object-fit: cover;
+  border-radius: var(--radius-md); border: 1px solid var(--color-border); background: #000;
+}
+.file-details{ flex: 1 1 200px; min-width: 0; }
+.file-name{ font-weight: 600; overflow-wrap: anywhere; margin: 0; }
+.file-size{ color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0; }
+.btn{
+  border: none; border-radius: var(--radius-md); cursor: pointer;
+  padding: var(--space-sm) var(--space-lg); font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+}
+.btn-primary{ background: var(--color-teal); color: #fff; }
+.btn-primary:hover:not(:disabled){ background: var(--color-teal-dark); }
+.btn-primary:disabled{ opacity: 0.45; cursor: not-allowed; }
+.btn-ghost{ background: transparent; color: var(--color-teal); border: 1.5px solid var(--color-teal); }
+.btn-ghost:hover{ background: var(--color-teal-soft); }
+.upload-actions{ display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+.upload-actions .btn-primary{ flex: 1 1 220px; }
+.form-error{
+  display: none; margin-top: var(--space-md);
+  background: var(--color-danger-bg); color: var(--color-danger);
+  border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md); font-weight: 600;
+}
+.form-error.show{ display: block; }
+
+/* Spinner (shown while the API is analyzing) */
+.spinner{
+  width: 20px; height: 20px; border-radius: 50%; flex: none;
+  border: 3px solid rgba(255,255,255,0.35); border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){
+  .spinner{ animation-duration: 2.4s; }
+  *{ transition: none !important; }
+}
+
+/* =====================================================================
+   SECTION: Results
+   ===================================================================== */
+.results-empty{
+  text-align: center; color: var(--color-text-muted);
+  padding: var(--space-xl) var(--space-md);
+}
+.results-empty svg{ width: 56px; height: 56px; color: var(--color-border); }
+.message-banner{
+  border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg);
+  background: var(--color-info-bg); color: var(--color-navy);
+  font-weight: 600; margin-bottom: var(--space-lg);
+}
+.results h3{
+  margin: var(--space-lg) 0 var(--space-sm); font-size: var(--font-size-base);
+  color: var(--color-navy);
+}
+.results h3:first-of-type{ margin-top: 0; }
+
+/* =====================================================================
+   SECTION: Finding cards & ranked list
+   ===================================================================== */
+.cards-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-md); }
+.finding-card{
+  border: 1px solid var(--color-border); border-inline-start: 5px solid var(--color-teal);
+  border-radius: var(--radius-md); padding: var(--space-md); background: var(--color-surface);
+}
+.finding-card h4{ margin: 0 0 var(--space-xs); font-size: var(--font-size-base); color: var(--color-navy); }
+.finding-card p{ margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.no-findings{
+  border: 1px dashed var(--color-border); border-radius: var(--radius-md);
+  padding: var(--space-md); color: var(--color-text-muted); text-align: center;
+}
+.ranked-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.ranked-list li{
+  display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md); background: var(--color-surface);
+}
+.rank-num{
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  background: var(--color-navy); color: #fff; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+@media (prefers-color-scheme: dark){ .rank-num{ background: var(--color-teal); color: #06281f; } }
+.rank-name{ font-weight: 600; flex: 1 1 160px; }
+.badge{
+  border-radius: var(--radius-pill); padding: 2px var(--space-md);
+  font-size: var(--font-size-sm); font-weight: 700; white-space: nowrap;
+}
+.badge-detected{ background: var(--color-success-bg); color: var(--color-success); }
+.badge-clear{ background: var(--color-neutral-bg); color: var(--color-neutral); }
+
+/* =====================================================================
+   SECTION: All-findings table
+   ===================================================================== */
+.table-toggle{ margin-top: var(--space-lg); }
+.table-wrap{ margin-top: var(--space-md); overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+table{ width: 100%; border-collapse: collapse; min-width: 420px; }
+caption{ text-align: start; padding: var(--space-sm) var(--space-md); font-weight: 700; color: var(--color-navy); }
+th, td{ padding: var(--space-sm) var(--space-md); text-align: start; border-top: 1px solid var(--color-border); }
+thead th{ border-top: none; background: var(--color-teal-soft); color: var(--color-navy); font-size: var(--font-size-sm); }
+tbody tr td:first-child{ font-weight: 600; }
+
+/* Grad-CAM panel */
+.gradcam-panel{ margin-top: var(--space-lg); }
+.gradcam-panel img{
+  max-width: 100%; height: auto; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border); display: block; margin-inline: auto; background: #000;
+}
+
+/* Guidance + disclaimer */
+.guidance-box{
+  margin-top: var(--space-lg);
+  background: var(--color-warning-bg); color: var(--color-warning);
+  border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg);
+}
+.guidance-box strong{ display: block; margin-bottom: var(--space-xs); }
+.guidance-box p{ margin: 0; color: var(--color-text); }
+.disclaimer{ margin-top: var(--space-md); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+/* =====================================================================
+   SECTION: Footer
+   ===================================================================== */
+.site-footer{
+  padding-block: var(--space-lg); color: var(--color-text-muted);
+  font-size: var(--font-size-sm); text-align: center;
+}
+
+/* =====================================================================
+   SECTION: Responsive
+   ===================================================================== */
+@media (max-width: 640px){
+  .panel{ padding: var(--space-md); }
+  .header-row{ flex-direction: column; }
+  .header-actions{ width: 100%; }
+  .status-pill{ flex: 1; justify-content: center; }
+  .upload-actions .btn-primary{ flex-basis: 100%; }
+  .cards-grid{ grid-template-columns: 1fr; }
+  table{ min-width: 0; }
+  th, td{ padding: var(--space-xs) var(--space-sm); }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= REGION: Header (title, API status, language) ================= -->
+<header class="site-header">
+  <div class="container header-row">
+    <div class="brand">
+      <h1 data-i18n="appTitle">DiagnoTech — نموذج 2</h1>
+      <p data-i18n="appSubtitle">تحليل صور الأشعة السينية للصدر بالذكاء الاصطناعي — 14 نتيجة محتملة</p>
+    </div>
+    <div class="header-actions">
+      <div class="status-pill" id="apiStatus" data-state="checking" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="apiStatusText">جارٍ فحص الاتصال…</span>
+        <button type="button" class="status-retry" id="apiRetry" data-i18n="retry">إعادة المحاولة</button>
+      </div>
+      <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= REGION: Upload ================= -->
+  <section class="panel" aria-labelledby="uploadHeading">
+    <h2 id="uploadHeading" data-i18n="uploadTitle">رفع صورة الأشعة</h2>
+    <p class="panel-hint" data-i18n="uploadHint">الصيغ المدعومة: PNG وJPEG وBMP وTIFF — بحد أقصى 15 ميجابايت.</p>
+
+    <div class="dropzone" id="dropzone" tabindex="0" role="button"
+         aria-describedby="dropzoneSub" aria-label="Upload chest X-ray image">
+      <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke-linecap="round"/>
+      </svg>
+      <p class="dropzone-title" data-i18n="dropTitle">اسحب صورة الأشعة هنا</p>
+      <p class="dropzone-sub" id="dropzoneSub" data-i18n="dropSub">أو اضغط لاختيار ملف من جهازك</p>
+    </div>
+    <input type="file" id="fileInput" class="visually-hidden"
+           accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff" />
+
+    <div class="file-meta" id="fileMeta">
+      <img class="file-thumb" id="fileThumb" alt="" />
+      <div class="file-details">
+        <p class="file-name" id="fileName"></p>
+        <p class="file-size" id="fileSize"></p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="removeFile" data-i18n="removeFile">إزالة الملف</button>
+    </div>
+
+    <div class="form-error" id="formError" role="alert"></div>
+
+    <div class="upload-actions">
+      <button type="button" class="btn btn-primary" id="analyzeBtn" disabled>
+        <span class="spinner" id="analyzeSpinner" hidden aria-hidden="true"></span>
+        <span id="analyzeLabel" data-i18n="analyze">تحليل الصورة</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= REGION: Results ================= -->
+  <section class="panel results" aria-labelledby="resultsHeading">
+    <h2 id="resultsHeading" data-i18n="resultsTitle">النتائج</h2>
+
+    <!-- Empty state: shown before the first analysis -->
+    <div class="results-empty" id="resultsEmpty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="M3 15l5-5 4 4 3-3 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="8" r="1.6"/>
+      </svg>
+      <p data-i18n="emptyState">لم يتم تحليل أي صورة بعد. ارفع صورة أشعة واضغط «تحليل الصورة» لعرض النتائج هنا.</p>
+    </div>
+
+    <!-- Filled by JavaScript after a successful analysis -->
+    <div id="resultsBody" hidden>
+      <div class="message-banner" id="messageBanner" role="status"></div>
+
+      <h3 data-i18n="detectedTitle">النتائج المكتشفة</h3>
+      <div class="cards-grid" id="detectedCards"></div>
+      <div class="no-findings" id="noFindings" hidden data-i18n="noFindings">لا توجد نتائج مكتشفة في هذه الصورة.</div>
+
+      <h3 data-i18n="topTitle">أهم النتائج (مرتبة)</h3>
+      <ol class="ranked-list" id="topList"></ol>
+
+      <button type="button" class="btn btn-ghost table-toggle" id="tableToggle"
+              aria-expanded="false" aria-controls="allFindingsWrap">
+        <span data-i18n="showAll">عرض كل النتائج (14)</span>
+      </button>
+      <div class="table-wrap" id="allFindingsWrap" hidden>
+        <table>
+          <caption data-i18n="allTitle">كل النتائج المحتملة وحالتها</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="colFinding">النتيجة</th>
+              <th scope="col" data-i18n="colStatus">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="allFindingsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Grad-CAM: only shown when the API returns a gradcam_image -->
+      <div class="gradcam-panel" id="gradcamPanel" hidden>
+        <h3 data-i18n="gradcamTitle">خريطة الانتباه (Grad-CAM)</h3>
+        <img id="gradcamImg" alt="Grad-CAM heatmap" />
+      </div>
+
+      <div class="guidance-box" id="guidanceBox" hidden>
+        <strong data-i18n="guidanceTitle">إرشادات</strong>
+        <p id="guidanceText"></p>
+      </div>
+
+      <p class="disclaimer" id="disclaimerText"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= REGION: Footer ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footerNote">DiagnoTech — أداة مساعدة للفرز الأولي فقط، ولا تغني عن تشخيص الطبيب المختص.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   ★★★  UI / UX  EDIT  ZONE  —  SETTINGS & WORDING  ★★★
+   =====================================================================
+   Designers: this block + the CSS variables at the top of the page
+   are the ONLY two places you ever need to edit.
+     • API_BASE  → where the back-end lives (one line).
+     • TEXT      → every visible word on the page, Arabic + English.
+   Everything below the "LOGIC" banner is JavaScript plumbing —
+   you never need to touch it, and you never need Python for this page.
+   ===================================================================== */
+
+/* >>> EDIT ME: address of the DiagnoTech API (api.py) <<< */
+const API_BASE = "http://localhost:8000";
+
+/* >>> EDIT ME: upload limits — must match the API <<< */
+const MAX_FILE_MB = 15;
+const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/bmp", "image/tiff", "image/x-tiff"];
+const ACCEPTED_EXTS  = [".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"];
+
+/* >>> EDIT ME: every visible word on the page (ar = Arabic, en = English) <<< */
+const TEXT = {
+  ar: {
+    appTitle: "DiagnoTech — نموذج 2",
+    appSubtitle: "تحليل صور الأشعة السينية للصدر بالذكاء الاصطناعي — 14 نتيجة محتملة",
+    retry: "إعادة المحاولة",
+    statusChecking: "جارٍ فحص الاتصال…",
+    statusOk: "الخادم متصل والموديل جاهز",
+    statusNoModel: "الخادم متصل لكن الموديل غير محمّل",
+    statusDown: "تعذّر الاتصال بالخادم",
+    langButton: "English",
+    uploadTitle: "رفع صورة الأشعة",
+    uploadHint: "الصيغ المدعومة: PNG وJPEG وBMP وTIFF — بحد أقصى 15 ميجابايت.",
+    dropTitle: "اسحب صورة الأشعة هنا",
+    dropSub: "أو اضغط لاختيار ملف من جهازك",
+    dropAria: "رفع صورة أشعة سينية للصدر",
+    removeFile: "إزالة الملف",
+    analyze: "تحليل الصورة",
+    analyzing: "جارٍ التحليل…",
+    resultsTitle: "النتائج",
+    emptyState: "لم يتم تحليل أي صورة بعد. ارفع صورة أشعة واضغط «تحليل الصورة» لعرض النتائج هنا.",
+    detectedTitle: "النتائج المكتشفة",
+    noFindings: "لا توجد نتائج مكتشفة في هذه الصورة.",
+    topTitle: "أهم النتائج (مرتبة)",
+    showAll: "عرض كل النتائج (14)",
+    hideAll: "إخفاء كل النتائج",
+    allTitle: "كل النتائج المحتملة وحالتها",
+    colFinding: "النتيجة",
+    colStatus: "الحالة",
+    badgeDetected: "مكتشفة",
+    badgeClear: "غير مكتشفة",
+    gradcamTitle: "خريطة الانتباه (Grad-CAM)",
+    gradcamAlt: "خريطة حرارية توضح مناطق تركيز الموديل على صورة الأشعة",
+    guidanceTitle: "إرشادات",
+    footerNote: "DiagnoTech — أداة مساعدة للفرز الأولي فقط، ولا تغني عن تشخيص الطبيب المختص.",
+    errType: "صيغة الملف غير مدعومة. من فضلك اختر صورة PNG أو JPEG أو BMP أو TIFF.",
+    errSize: "حجم الملف أكبر من 15 ميجابايت. من فضلك اختر صورة أصغر.",
+    errEmpty: "الملف فارغ. من فضلك اختر صورة صالحة.",
+    err400: "الصورة غير صالحة أو تالفة. جرّب صورة أشعة أخرى واضحة.",
+    err413: "الصورة أكبر من الحد المسموح (15 ميجابايت).",
+    err415: "صيغة الصورة غير مدعومة من الخادم.",
+    err503: "الموديل غير محمّل على الخادم حاليًا. حاول مرة أخرى لاحقًا.",
+    err500: "حدث خطأ أثناء التحليل على الخادم. حاول مرة أخرى.",
+    errNetwork: "تعذّر الوصول إلى الخادم. تأكد أن الـ API يعمل على جهازك ثم أعد المحاولة."
+  },
+  en: {
+    appTitle: "DiagnoTech — Model 2",
+    appSubtitle: "AI analysis of chest X-ray images — 14 possible findings",
+    retry: "Retry",
+    statusChecking: "Checking connection…",
+    statusOk: "Server connected — model ready",
+    statusNoModel: "Server connected — model not loaded",
+    statusDown: "Cannot reach the server",
+    langButton: "العربية",
+    uploadTitle: "Upload the X-ray image",
+    uploadHint: "Supported formats: PNG, JPEG, BMP, TIFF — maximum 15 MB.",
+    dropTitle: "Drag the X-ray image here",
+    dropSub: "or click to browse your device",
+    dropAria: "Upload a chest X-ray image",
+    removeFile: "Remove file",
+    analyze: "Analyze image",
+    analyzing: "Analyzing…",
+    resultsTitle: "Results",
+    emptyState: "No image analyzed yet. Upload an X-ray and press “Analyze image” to see results here.",
+    detectedTitle: "Detected findings",
+    noFindings: "No findings were detected in this image.",
+    topTitle: "Top findings (ranked)",
+    showAll: "Show all findings (14)",
+    hideAll: "Hide all findings",
+    allTitle: "All possible findings and their status",
+    colFinding: "Finding",
+    colStatus: "Status",
+    badgeDetected: "Detected",
+    badgeClear: "Not detected",
+    gradcamTitle: "Attention map (Grad-CAM)",
+    gradcamAlt: "Heatmap showing where the model focused on the X-ray image",
+    guidanceTitle: "Guidance",
+    footerNote: "DiagnoTech — a preliminary screening aid only; it does not replace a specialist physician's diagnosis.",
+    errType: "Unsupported file type. Please choose a PNG, JPEG, BMP, or TIFF image.",
+    errSize: "The file is larger than 15 MB. Please choose a smaller image.",
+    errEmpty: "The file is empty. Please choose a valid image.",
+    err400: "The image is invalid or corrupted. Try another clear X-ray image.",
+    err413: "The image exceeds the allowed size (15 MB).",
+    err415: "This image format is not supported by the server.",
+    err503: "The model is not loaded on the server right now. Please try again later.",
+    err500: "Something went wrong during analysis on the server. Please try again.",
+    errNetwork: "Cannot reach the server. Make sure the API is running on your machine, then try again."
+  }
+};
+/* ==================== END OF UI/UX EDIT ZONE ==================== */
+
+
+/* =====================================================================
+   ⚠  LOGIC ZONE — do not edit unless you know JavaScript  ⚠
+   Fetch calls, validation and rendering live below this line.
+   Designers: everything you need is in the EDIT ZONE above.
+   ===================================================================== */
+let lang = "ar";                 // Arabic is the default language
+let selectedFile = null;         // the validated File chosen by the user
+let lastResult = null;           // last successful /predict response
+let previewURL = null;           // object URL for the thumbnail preview
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  status: $("apiStatus"), statusText: $("apiStatusText"), retry: $("apiRetry"),
+  langToggle: $("langToggle"),
+  dropzone: $("dropzone"), fileInput: $("fileInput"),
+  fileMeta: $("fileMeta"), fileThumb: $("fileThumb"),
+  fileName: $("fileName"), fileSize: $("fileSize"), removeFile: $("removeFile"),
+  formError: $("formError"), analyzeBtn: $("analyzeBtn"),
+  analyzeSpinner: $("analyzeSpinner"), analyzeLabel: $("analyzeLabel"),
+  resultsEmpty: $("resultsEmpty"), resultsBody: $("resultsBody"),
+  messageBanner: $("messageBanner"), detectedCards: $("detectedCards"),
+  noFindings: $("noFindings"), topList: $("topList"),
+  tableToggle: $("tableToggle"), allWrap: $("allFindingsWrap"),
+  allBody: $("allFindingsBody"),
+  gradcamPanel: $("gradcamPanel"), gradcamImg: $("gradcamImg"),
+  guidanceBox: $("guidanceBox"), guidanceText: $("guidanceText"),
+  disclaimer: $("disclaimerText")
+};
+const t = () => TEXT[lang];
+
+/* Escape user/API text before injecting it into HTML. */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function pick(obj, base){ /* message_ar / message_en style fields */
+  return obj ? (obj[base + "_" + lang] || obj[base + "_en"] || obj[base + "_ar"] || "") : "";
+}
+function explanationOf(f){ return lang === "ar" ? (f.explanation_ar || f.explanation_en || "") : (f.explanation_en || f.explanation_ar || ""); }
+function nameOf(f){ return f.display_name || f.finding || ""; }
+
+/* ---------- Language ---------- */
+function applyLanguage(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (t()[key]) el.textContent = t()[key];
+  });
+  els.langToggle.textContent = t().langButton;
+  els.dropzone.setAttribute("aria-label", t().dropAria);
+  els.gradcamImg.alt = t().gradcamAlt;
+  const expanded = els.tableToggle.getAttribute("aria-expanded") === "true";
+  els.tableToggle.querySelector("span").textContent = expanded ? t().hideAll : t().showAll;
+  if (lastResult) renderResults(lastResult);   // re-render API text in the new language
+  checkHealth();
+}
+els.langToggle.addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  applyLanguage();
+});
+
+/* ---------- API health status ---------- */
+async function checkHealth(){
+  els.status.dataset.state = "checking";
+  els.statusText.textContent = t().statusChecking;
+  try {
+    const res = await fetch(API_BASE + "/health");
+    if (!res.ok) throw new Error("bad status");
+    const data = await res.json();
+    if (data.model_loaded) {
+      els.status.dataset.state = "ok";
+      els.statusText.textContent = t().statusOk;
+    } else {
+      els.status.dataset.state = "warn";
+      els.statusText.textContent = t().statusNoModel;
+    }
+  } catch (e) {
+    els.status.dataset.state = "down";
+    els.statusText.textContent = t().statusDown;
+  }
+}
+els.retry.addEventListener("click", checkHealth);
+
+/* ---------- File selection & validation ---------- */
+function showError(msg){
+  els.formError.textContent = msg;
+  els.formError.classList.add("show");
+}
+function clearError(){
+  els.formError.textContent = "";
+  els.formError.classList.remove("show");
+}
+function validateFile(file){
+  if (!file) return t().errEmpty;
+  if (file.size === 0) return t().errEmpty;
+  const ext = "." + (file.name.split(".").pop() || "").toLowerCase();
+  const typeOk = ACCEPTED_TYPES.includes(file.type) || ACCEPTED_EXTS.includes(ext);
+  if (!typeOk) return t().errType;
+  if (file.size > MAX_FILE_MB * 1024 * 1024) return t().errSize;
+  return "";
+}
+function setFile(file){
+  clearError();
+  const err = validateFile(file);
+  if (err) { clearFile(); showError(err); return; }
+  selectedFile = file;
+  if (previewURL) URL.revokeObjectURL(previewURL);
+  previewURL = URL.createObjectURL(file);
+  els.fileThumb.src = previewURL;
+  els.fileName.textContent = file.name;
+  els.fileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+  els.fileMeta.classList.add("show");
+  els.analyzeBtn.disabled = false;
+}
+function clearFile(){
+  selectedFile = null;
+  if (previewURL) { URL.revokeObjectURL(previewURL); previewURL = null; }
+  els.fileInput.value = "";
+  els.fileThumb.removeAttribute("src");
+  els.fileMeta.classList.remove("show");
+  els.analyzeBtn.disabled = true;
+}
+els.dropzone.addEventListener("click", () => els.fileInput.click());
+els.dropzone.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); els.fileInput.click(); }
+});
+["dragenter", "dragover"].forEach((ev) => els.dropzone.addEventListener(ev, (e) => {
+  e.preventDefault(); els.dropzone.classList.add("drag-over");
+}));
+["dragleave", "drop"].forEach((ev) => els.dropzone.addEventListener(ev, (e) => {
+  e.preventDefault(); els.dropzone.classList.remove("drag-over");
+}));
+els.dropzone.addEventListener("drop", (e) => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) setFile(f);
+});
+els.fileInput.addEventListener("change", () => {
+  if (els.fileInput.files && els.fileInput.files[0]) setFile(els.fileInput.files[0]);
+});
+els.removeFile.addEventListener("click", () => { clearFile(); clearError(); });
+
+/* ---------- All-findings table toggle ---------- */
+els.tableToggle.addEventListener("click", () => {
+  const expanded = els.tableToggle.getAttribute("aria-expanded") === "true";
+  els.tableToggle.setAttribute("aria-expanded", String(!expanded));
+  els.allWrap.hidden = expanded;
+  els.tableToggle.querySelector("span").textContent = expanded ? t().showAll : t().hideAll;
+});
+
+/* ---------- Analysis ---------- */
+function errorForStatus(status){
+  if (status === 400) return t().err400;
+  if (status === 413) return t().err413;
+  if (status === 415) return t().err415;
+  if (status === 503) return t().err503;
+  return t().err500;
+}
+function badgeHTML(detected){
+  return '<span class="badge ' + (detected ? "badge-detected" : "badge-clear") + '">' +
+         esc(detected ? t().badgeDetected : t().badgeClear) + "</span>";
+}
+function renderResults(data){
+  lastResult = data;
+  els.resultsEmpty.hidden = true;
+  els.resultsBody.hidden = false;
+
+  /* Message banner */
+  els.messageBanner.textContent = pick(data, "message");
+
+  /* Detected finding cards */
+  const detected = data.detected_findings || [];
+  els.detectedCards.innerHTML = detected.map((f) =>
+    '<article class="finding-card"><h4>' + esc(nameOf(f)) + "</h4><p>" +
+    esc(explanationOf(f)) + "</p></article>"
+  ).join("");
+  els.noFindings.hidden = detected.length > 0;
+
+  /* Ranked top findings */
+  const top = data.top_findings || [];
+  els.topList.innerHTML = top.map((f, i) =>
+    "<li>" +
+      '<span class="rank-num" aria-hidden="true">' + (i + 1) + "</span>" +
+      '<span class="rank-name">' + esc(nameOf(f)) + "</span>" +
+      badgeHTML(!!f.detected) +
+    "</li>"
+  ).join("");
+
+  /* All 14 findings table */
+  const all = data.all_findings || [];
+  els.allBody.innerHTML = all.map((f) =>
+    "<tr><td>" + esc(nameOf(f)) + "</td><td>" + badgeHTML(!!f.detected) + "</td></tr>"
+  ).join("");
+
+  /* Grad-CAM (optional field) */
+  if (data.gradcam_image) {
+    const g = String(data.gradcam_image);
+    els.gradcamImg.src = (g.startsWith("data:") || g.startsWith("http"))
+      ? g : "data:image/png;base64," + g;
+    els.gradcamPanel.hidden = false;
+  } else {
+    els.gradcamPanel.hidden = true;
+    els.gradcamImg.removeAttribute("src");
+  }
+
+  /* Guidance + disclaimer */
+  const guidance = pick(data, "guidance");
+  els.guidanceText.textContent = guidance;
+  els.guidanceBox.hidden = !guidance;
+  els.disclaimer.textContent = pick(data, "disclaimer");
+}
+
+async function analyze(){
+  if (!selectedFile) return;
+  clearError();
+  els.analyzeBtn.disabled = true;
+  els.analyzeSpinner.hidden = false;
+  els.analyzeLabel.textContent = t().analyzing;
+  try {
+    const form = new FormData();
+    form.append("file", selectedFile);
+    const res = await fetch(API_BASE + "/predict", { method: "POST", body: form });
+    if (!res.ok) { showError(errorForStatus(res.status)); return; }
+    const data = await res.json();
+    if (data && data.success === false) { showError(t().err500); return; }
+    renderResults(data);
+    els.resultsBody.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    showError(t().errNetwork);
+  } finally {
+    els.analyzeSpinner.hidden = true;
+    els.analyzeLabel.textContent = t().analyze;
+    els.analyzeBtn.disabled = !selectedFile;
+  }
+}
+els.analyzeBtn.addEventListener("click", analyze);
+
+/* ---------- Init ---------- */
+applyLanguage();   /* sets Arabic/RTL, all labels, and runs the first health check */
+</script>
+</body>
+</html>
