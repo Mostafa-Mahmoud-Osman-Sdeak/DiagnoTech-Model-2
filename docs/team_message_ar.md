@@ -1,14 +1,27 @@
-يا جماعة، ده شغل Model 2 اللي خلصته وده ملف التسليم النهائي (ابعتوا النسخة دي بس: `DiagnoTech_Model_2_Handover_v2.zip`).
+يا جماعة، ده شغل Model 2 اللي خلصته، وده اللي هتشتغلوا عليه:
 
 الموديل اتدرب على NIH ChestX-ray14 (112,120 صورة، 14 finding) وخلص 15 Epoch، وأفضل موديل هو Epoch 11. نتائج الـ test الرسمية: Macro AUC 0.7900 وAccuracy 86.87%، والتفاصيل كلها في `summary/` و`results/`.
 
-لينك العرض العام: [حط لينك الـ Space هنا بعد الرفع]
-اللينك ده بيفتح الصفحة على طول وبيشغّل الموديل في المتصفح، ارفع صورة أشعة وهيحللها. دي نسخة العرض السريعة.
+ريبو المشروع على GitHub: https://github.com/Mostafa-Mahmoud-Osman-Sdeak/DiagnoTech-Model-2
+ولينك العرض الحي على Azure: [حط لينك Azure هنا بعد النشر]
+المشروع بيتنشر على Azure من الريبو مباشرة: أي تعديل ترفعوه على GitHub بيتنشر على اللينك تلقائيًا، من غير ما حد يشغّل حاجة على جهازه.
 
-نقطة الربط الرسمية بيننا هي الـ API اللي في `deployment/api.py`، وتعريفه الكامل في `docs/API_CONTRACT.md`: الفرونت بيبعت صورة على `/predict` ويرجع النتيجة، و`/health` و`/labels` موجودين للفحص. الواجهة اللي عملتها HTML لوحدها في `frontend/` وبتكلم الـ API بس — لو الشكل مش عاجبكم غيّروه من منطقة UI/UX EDIT ZONE في أول الملف أو استبدلوا الصفحة كلها بواجهة جديدة تكلم نفس الـ API، دي حريتكم.
+إزاي تربطوا أي صفحة بالموديل؟ الصفحة تبعت الصورة للـ API وتستلم النتيجة:
 
-لو هتضيفوا Login/Register أو تربطوا الباك إند أو الشات بوت، دليل الربط في `docs/integration_guide_ar.md` بيشرح كل خطوة، وملف `HANDOVER.md` فيه ملخص اللي اتعمل وإزاي تشغلوا المشروع محليًا. ولو عايزين تنشروا الـ API نفسه على cloud، الخطوات في `docs/cloud_deploy_ar.md`.
+const form = new FormData();
+form.append("file", imageFile);
+const res = await fetch("https://diagnotech-model-2.azurewebsites.net/predict", { method: "POST", body: form });
+const data = await res.json();
+// data.detected_findings = النتائج المكتشفة
+// data.message_ar = رسالة جاهزة بالعربي
 
-النوت بوك اللي اترن فعلًا بمخرجاته موجود في `notebook/`، وملف ترقيم الأقسام في `docs/notebook_sections_numbered_ar.md` بيشرح كل قسم بيعمل إيه.
+إيه اللي تقدروا تغيروه براحتكم؟
+1. تعملوا صفحة جديدة خالص وتربطوها بنفس الطلب اللي فوق.
+2. تربطوه بصفحة موجودة عندكم (زرار رفع صورة + عرض النتيجة).
+3. تعدّلوا شكل الصفحة الحالية في frontend/index.html من منطقة UI/UX EDIT ZONE.
+4. تضيفوا صفحات Login/Register ونقط جديدة في deployment/api.py.
+5. تعدّلوا حساسية الكشف من config/thresholds.json من غير إعادة تدريب.
+
+نقطة الربط الرسمية بيننا هي الـ API اللي في deployment/api.py، وتعريفه الكامل في docs/API_CONTRACT.md، ودليل الربط خطوة بخطوة في docs/integration_guide_ar.md، وملف HANDOVER.md فيه ملخص اللي اتعمل وإزاي تكملوا عليه. النوت بوك اللي اترن فعلًا بمخرجاته موجود في notebook/، وملف ترقيم الأقسام في docs/notebook_sections_numbered_ar.md بيشرح كل قسم بيعمل إيه.
 
 ملحوظة: المشروع بحثي تعليمي للعرض، مش أداة طبية للاستخدام الحقيقي.

@@ -31,14 +31,19 @@ DiagnoTech_Model_2/
 ## 2. Model setup
 Download `DiagnoTech_Model_2_Final.zip` from the notebook output and unzip. `inference.py` expects `../checkpoints/best_model.pth` and `../config/*.json` relative to `deployment/`. No retraining is required.
 
-## 3. Local execution
-```bash
-cd DiagnoTech_Model_2/deployment
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py            # UI on http://localhost:8501
-uvicorn api:app --port 8000     # API on http://localhost:8000/docs
-```
+## 3. Cloud deployment (Microsoft Azure)
+
+The project runs on **Azure App Service** (Linux, Python 3.11), deployed directly
+from the GitHub repository — every push to GitHub is published to Azure automatically.
+
+- Dependencies install at deploy time from the root `requirements.txt`
+  (Oryx build automation, app setting `SCM_DO_BUILD_DURING_DEPLOYMENT=1`).
+- Startup command (Configuration → General settings → Startup Command):
+  `python -m uvicorn main:app --app-dir deployment --host 0.0.0.0 --port 8000`
+- `deployment/main.py` serves the API and the front-end page from the same URL.
+- Live site: `https://diagnotech-model-2.azurewebsites.net`
+  (replace if the Web App name changed at creation).
+- Arabic step-by-step: `docs/cloud_deploy_ar.md`.
 
 ## 4. API
 | Method | Path | Description |
@@ -49,7 +54,7 @@ uvicorn api:app --port 8000     # API on http://localhost:8000/docs
 
 Example request:
 ```bash
-curl -X POST "http://localhost:8000/predict" -F "file=@chest.png;type=image/png"
+curl -X POST "https://diagnotech-model-2.azurewebsites.net/predict" -F "file=@chest.png;type=image/png"
 ```
 Response shape (values depend on your trained model):
 ```json
@@ -68,10 +73,14 @@ Response shape (values depend on your trained model):
 ```
 Errors: 400 invalid/empty image, 413 too large, 415 wrong content type, 503 model not loaded, 500 inference failure.
 
-## 5. Optional cloud hosting
-- Streamlit Community Cloud / Hugging Face Spaces: push `deployment/`, `config/` and `checkpoints/best_model.pth` (use Git LFS for the ~28 MB model).
-- Docker: `FROM python:3.11-slim`, copy the project, `pip install -r deployment/requirements.txt`, run `uvicorn api:app --host 0.0.0.0 --port 8000` from `deployment/`.
-Cloud deployment is not included as tested in this package; verify after deploying.
+## 5. Notes for the cloud setup
+- The ~28 MB model file (`checkpoints/best_model.pth`) is committed to the GitHub
+  repo directly (under GitHub's 100 MB per-file limit); it cannot be added through
+  the GitHub web upload (25 MB limit), so push it with git or the API.
+- `app.py` (Streamlit) is kept as a quick demo alternative; the Azure entry point
+  is `main.py`, which serves the FastAPI API plus the `frontend/` page.
+- After each deploy, verify `GET /health` returns `"model_loaded": true` and run
+  one `/predict` test image before presenting.
 
 ## Limitations
 NIH labels are NLP-extracted and noisy; 224×224 input may miss small lesions; single-source data needs external validation; Grad-CAM is qualitative. Not a medical device.

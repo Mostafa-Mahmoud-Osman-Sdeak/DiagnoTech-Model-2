@@ -1,0 +1,149 @@
+{
+  "success": true,
+  "filename": "x.png",
+  "detected_findings": [
+    {
+      "finding": "Hernia",
+      "display_name": "Hernia",
+      "detected": true,
+      "explanation_en": "Abdominal content protruding into the chest, often hiatal.",
+      "explanation_ar": "بروز محتوى بطني إلى تجويف الصدر، غالبا فتق حجابي."
+    },
+    {
+      "finding": "Nodule",
+      "display_name": "Nodule",
+      "detected": true,
+      "explanation_en": "A small rounded opacity up to 3 cm.",
+      "explanation_ar": "عتامة صغيرة مستديرة حتى 3 سم."
+    }
+  ],
+  "top_findings": [
+    {
+      "finding": "Hernia",
+      "display_name": "Hernia",
+      "detected": true,
+      "explanation_en": "Abdominal content protruding into the chest, often hiatal.",
+      "explanation_ar": "بروز محتوى بطني إلى تجويف الصدر، غالبا فتق حجابي."
+    },
+    {
+      "finding": "Nodule",
+      "display_name": "Nodule",
+      "detected": true,
+      "explanation_en": "A small rounded opacity up to 3 cm.",
+      "explanation_ar": "عتامة صغيرة مستديرة حتى 3 سم."
+    },
+    {
+      "finding": "Fibrosis",
+      "display_name": "Fibrosis",
+      "detected": false,
+      "explanation_en": "Scarring and thickening of lung tissue.",
+      "explanation_ar": "تندب وتليف في نسيج الرئة."
+    }
+  ],
+  "all_findings": [
+    {
+      "finding": "Atelectasis",
+      "display_name": "Atelectasis",
+      "detected": false,
+      "explanation_en": "Partial collapse or incomplete expansion of lung tissue.",
+      "explanation_ar": "انخماص جزئي أو عدم تمدد كامل لنسيج الرئة."
+    },
+    {
+      "finding": "Cardiomegaly",
+      "display_name": "Cardiomegaly",
+      "detected": false,
+      "explanation_en": "Enlarged cardiac silhouette on the X-ray.",
+      "explanation_ar": "تضخم في ظل القلب في صورة الأشعة."
+    },
+    {
+      "finding": "Effusion",
+      "display_name": "Effusion",
+      "detected": false,
+      "explanation_en": "Fluid accumulation in the pleural space around the lung.",
+      "explanation_ar": "تجمع سوائل في الغشاء المحيط بالرئة."
+    },
+    {
+      "finding": "Infiltration",
+      "display_name": "Infiltration",
+      "detected": false,
+      "explanation_en": "Area of increased density suggesting substance within lung tissue.",
+      "explanation_ar": "منطقة كثافة زائدة تشير إلى ارتشاح داخل نسيج الرئة."
+    },
+    {
+      "finding": "Mass",
+      "display_name": "Mass",
+      "detected": false,
+      "explanation_en": "A focal opacity larger than 3 cm.",
+      "explanation_ar": "عتامة موضعية يزيد حجمها عن 3 سم."
+    },
+    {
+      "finding": "Nodule",
+      "display_name": "Nodule",
+      "detected": true,
+      "explanation_en": "A small rounded opacity up to 3 cm.",
+      "explanation_ar": "عتامة صغيرة مستديرة حتى 3 سم."
+    },
+    {
+      "finding": "Pneumonia",
+      "display_name": "Pneumonia",
+      "detected": false,
+      "explanation_en": "Pattern consistent with lung infection or inflammation.",
+      "explanation_ar": "نمط يتوافق مع التهاب أو عدوى في الرئة."
+    },
+    {
+      "finding": "Pneumothorax",
+      "display_name": "Pneumothorax",
+      "detected": false,
+      "explanation_en": "Air in the pleural space that may collapse the lung.",
+      "explanation_ar": "وجود هواء في الغشاء البلوري قد يسبب انكماش الرئة."
+    },
+    {
+      "finding": "Consolidation",
+      "display_name": "Consolidation",
+      "detected": false,
+      "explanation_en": "Lung airspaces filled with fluid or cells.",
+      "explanation_ar": "امتلاء الحويصلات الهوائية بسوائل أو خلايا."
+    },
+    {
+      "finding": "Edema",
+      "display_name": "Edema",
+      "detected": false,
+      "explanation_en": "Excess fluid within the lung tissue.",
+      "explanation_ar": "زيادة السوائل داخل نسيج الرئة."
+    },
+    {
+      "finding": "Emphysema",
+      "display_name": "Emphysema",
+      "detected": false,
+      "explanation_en": "Over-inflated lungs with damaged air sacs.",
+      "explanation_ar": "فرط انتفاخ الرئة مع تلف الحويصلات الهوائية."
+    },
+    {
+      "finding": "Fibrosis",
+      "display_name": "Fibrosis",
+      "detected": false,
+      "explanation_en": "Scarring and thickening of lung tissue.",
+      "explanation_ar": "تندب وتليف في نسيج الرئة."
+    },
+    {
+      "finding": "Pleural_Thickening",
+      "display_name": "Pleural Thickening",
+      "detected": false,
+      "explanation_en": "Thickening of the pleural lining.",
+      "explanation_ar": "سماكة في الغشاء البلوري."
+    },
+    {
+      "finding": "Hernia",
+      "display_name": "Hernia",
+      "detected": true,
+      "explanation_en": "Abdominal content protruding into the chest, often hiatal.",
+      "explanation_ar": "بروز محتوى بطني إلى تجويف الصدر، غالبا فتق حجابي."
+    }
+  ],
+  "message_en": "2 finding(s) detected above the model's thresholds.",
+  "message_ar": "تم رصد 2 نتيجة/نتائج تتجاوز عتبات النموذج.",
+  "guidance_en": "Please share these results with a qualified physician or radiologist for proper interpretation.",
+  "guidance_ar": "يرجى عرض هذه النتائج على طبيب مختص أو أخصائي أشعة لتفسيرها بشكل صحيح.",
+  "disclaimer": "This application is an AI-assisted research tool. It is not a substitute for professional medical evaluation or a final medical diagnosis.",
+  "disclaimer_ar": "هذا التطبيق أداة بحثية مدعومة بالذكاء الاصطناعي، ولا يغني عن التقييم الطبي المتخصص أو التشخيص الطبي النهائي."
+}

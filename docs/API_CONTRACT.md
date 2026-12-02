@@ -4,8 +4,11 @@
 (باك إند، شات بوت، صفحات جديدة) يمشي على التعريف ده، أو يغيّره هو والفرونت مع بعض في نفس الوقت.
 
 ## العنوان
-`http://localhost:8000` أثناء التطوير.
-الفرونت بيخزن العنوان في متغير واحد: `API_BASE` في أول ملف الـ HTML.
+الـ API شغال على Microsoft Azure من نفس لينك المشروع:
+`https://diagnotech-model-2.azurewebsites.net`
+(لو اسم الـ Web App اتغير وقت الإنشاء، بدّل اللينك ده باللينك الفعلي.)
+الصفحة اللي Azure بيقدمها بتكلم الـ API من نفس العنوان تلقائيًا (`API_BASE` فاضي).
+لو هتربط صفحة خارجية، خزّن عنوان Azure في متغير واحد `API_BASE` في أول ملف الـ HTML.
 
 ## Endpoints
 
@@ -57,9 +60,8 @@
 - حذف أو استبدال الـ API مسموح بشرط إن البديل ينفذ نفس التعريف ده.
 - CORS مفتوح (`allow_origins=["*"]`) أثناء التطوير.
 
-## التشغيل
-```
-cd deployment
-uvicorn api:app --port 8000
-```
-التوثيق التفاعلي: `http://localhost:8000/docs`
+## النشر والتجربة
+المشروع بيتنشر على Azure App Service من ريبو GitHub مباشرة — أي تعديل يترفع
+على GitHub بيتنشر تلقائيًا. خطوات النشر في `docs/cloud_deploy_ar.md`.
+التوثيق التفاعلي على اللينك الحي: `https://diagnotech-model-2.azurewebsites.net/docs`
+وفحص الحالة: `https://diagnotech-model-2.azurewebsites.net/health`

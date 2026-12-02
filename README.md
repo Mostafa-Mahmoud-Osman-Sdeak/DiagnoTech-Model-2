@@ -31,22 +31,18 @@ frontend/index.html  --(POST /predict)-->  deployment/api.py  -->  deployment/in
 - Tune detection sensitivity in `config/thresholds.json` — no retraining needed.
 - Add new endpoints (e.g. Login/Register) in `api.py` — see `docs/integration_guide_ar.md`.
 
-## Run locally
+## Deploy on Microsoft Azure
 
-```bash
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r deployment\requirements.txt   # Windows
-cd deployment
-..\.venv\Scripts\python.exe -m uvicorn api:app --port 8000
-```
+This project runs on **Azure App Service**, deployed directly from this GitHub repo —
+every push to GitHub is published to Azure automatically.
 
-Then open `frontend/index.html` in the browser. API docs: http://127.0.0.1:8000/docs
+- Runtime: Linux, Python 3.11. Dependencies install from the root `requirements.txt`
+  (App Service build automation / Oryx, `SCM_DO_BUILD_DURING_DEPLOYMENT=1`).
+- Startup command: `python -m uvicorn main:app --app-dir deployment --host 0.0.0.0 --port 8000`
+- `deployment/main.py` serves the API and the front-end page from the same URL.
+- API docs on the live site: `<azure-url>/docs`
 
-## Deploy on Azure
-
-Azure App Service (Linux, Python 3.11) can host the API from this repo:
-startup command `uvicorn api:app --host 0.0.0.0 --port 8000` with working directory `deployment/`.
-Point `API_BASE` in `frontend/index.html` to the Azure URL. Details: `docs/cloud_deploy_ar.md`.
+Details (Arabic): `docs/cloud_deploy_ar.md`.
 
 ## API summary
 

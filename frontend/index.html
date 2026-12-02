@@ -469,7 +469,7 @@ tbody tr td:first-child{ font-weight: 600; }
    ===================================================================== */
 
 /* >>> EDIT ME: address of the DiagnoTech API (api.py) <<< */
-const API_BASE = "http://localhost:8000";
+const API_BASE = location.protocol.startsWith("http") ? "" : "https://diagnotech-model-2.azurewebsites.net";
 
 /* >>> EDIT ME: upload limits — must match the API <<< */
 const MAX_FILE_MB = 15;

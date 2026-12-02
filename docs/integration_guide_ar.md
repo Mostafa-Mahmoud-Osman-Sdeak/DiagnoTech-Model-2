@@ -25,9 +25,11 @@ DiagnoTech_Model_2/
 
 ## الـ API — نقطة الربط
 
-الـ API شغال على: `http://localhost:8000`
-الفرونت بيخزن العنوان ده في متغير واحد اسمه `API_BASE` في أول ملف الـ HTML.
-لو السيرفر اتنقل لمكان تاني، غيّر قيمة `API_BASE` بس، وكل حاجة هتشتغل.
+الـ API شغال على Microsoft Azure: `https://diagnotech-model-2.azurewebsites.net`
+(لو اسم الـ Web App اتغير وقت الإنشاء، بدّل اللينك ده باللينك الفعلي.)
+الصفحة اللي Azure بيقدمها بتكلم الـ API من نفس العنوان تلقائيًا.
+لو هتربط صفحة خارجية، خزّن عنوان Azure في متغير واحد اسمه `API_BASE` في أول ملف الـ HTML،
+ولو العنوان اتغير بعدين، غيّر قيمة `API_BASE` بس وكل حاجة هتشتغل.
 
 ### GET /health
 بيرجع حالة السيرفر والموديل:
@@ -75,7 +77,7 @@ DiagnoTech_Model_2/
 
 ### مثال ربط من الفرونت (JavaScript)
 ```js
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://diagnotech-model-2.azurewebsites.net";
 
 const form = new FormData();
 form.append("file", imageFile);
@@ -125,16 +127,15 @@ const res = await fetch(`${API_BASE}/auth/register`, {
 - كود الموديل (`inference.py` و`checkpoints` و`config`) مش محتاج تعديل للربط.
 - الـ API مفتوح CORS لأي مصدر (`allow_origins=["*"]`) عشان الفرونت يقدر يكلمه من أي مكان أثناء التطوير.
 
-## تشغيل المشروع كله
+## النشر والتجربة على Azure
 
-من فولدر المشروع:
-```
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r deployment\requirements.txt
-cd deployment
-..\.venv\Scripts\python.exe -m uvicorn api:app --port 8000
-```
-وبعدين افتح ملف الفرونت (`frontend` الـ HTML) في المتصفح، وارفع صورة أشعة وجرب.
+المشروع شغال على Microsoft Azure وبيتنشر من ريبو GitHub ده مباشرة:
+أي تعديل يترفع على GitHub (فرونت أو API أو إعدادات) بيتنشر على Azure تلقائيًا،
+من غير ما حد يشغّل أي حاجة على جهازه.
 
-لتجربة سريعة من غير فرونت: `streamlit run app.py` من فولدر deployment.
-ولتوثيق الـ API تفاعليًا: افتح `http://localhost:8000/docs`.
+- لينك المشروع: `https://diagnotech-model-2.azurewebsites.net`
+- فحص الحالة: افتح `/health` على نفس اللينك — لازم يرجع `"model_loaded": true`.
+- توثيق الـ API تفاعليًا: افتح `/docs` على نفس اللينك وجرب `/predict` بصورة أشعة.
+- خطوات إعداد النشر أول مرة (ربط Azure بالريبو وأمر بدء التشغيل) في `docs/cloud_deploy_ar.md`.
+
+قاعدة الشغل للفريق: عدّل في مكانك في الريبو وارفع على GitHub، والنشر بيحصل لوحده.

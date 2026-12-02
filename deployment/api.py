@@ -1,9 +1,16 @@
 # DiagnoTech Model 2 API - the frontend talks to the model from here
+import os
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from inference import DiagnoTechPredictor, DISCLAIMER
+# MODEL_BACKEND=onnx runs the lightweight export (small cloud plans);
+# default is the full PyTorch model. Same endpoints and response either way.
+if os.getenv("MODEL_BACKEND") == "onnx":
+    from inference_onnx import DiagnoTechOnnxPredictor as DiagnoTechPredictor, DISCLAIMER
+else:
+    from inference import DiagnoTechPredictor, DISCLAIMER
 
 # max image size 15 MB
 MAX_BYTES = 15 * 1024 * 1024
