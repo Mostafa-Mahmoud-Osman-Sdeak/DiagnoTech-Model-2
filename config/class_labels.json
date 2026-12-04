@@ -34,59 +34,59 @@
   "explanations": {
     "Atelectasis": {
       "en": "Partial collapse or incomplete expansion of lung tissue.",
-      "ar": "انخماص جزئي أو عدم تمدد كامل لنسيج الرئة."
+      "ar": "انكماش جزء من الرئة: جزء من الرئة مش مفتوح بالهوا كويس، زي بلونة مش منفوخة على الآخر."
     },
     "Cardiomegaly": {
       "en": "Enlarged cardiac silhouette on the X-ray.",
-      "ar": "تضخم في ظل القلب في صورة الأشعة."
+      "ar": "تضخم القلب: القلب باين في الأشعة أكبر من حجمه الطبيعي."
     },
     "Effusion": {
       "en": "Fluid accumulation in the pleural space around the lung.",
-      "ar": "تجمع سوائل في الغشاء المحيط بالرئة."
+      "ar": "سائل حوالين الرئة: في سائل متجمع في الفراغ اللي حوالين الرئة، وده ممكن يضغط عليها."
     },
     "Infiltration": {
       "en": "Area of increased density suggesting substance within lung tissue.",
-      "ar": "منطقة كثافة زائدة تشير إلى ارتشاح داخل نسيج الرئة."
+      "ar": "ارتشاح في الرئة: في بقع بيضا منتشرة في الرئة، وغالبًا معناها التهاب أو عدوى."
     },
     "Mass": {
       "en": "A focal opacity larger than 3 cm.",
-      "ar": "عتامة موضعية يزيد حجمها عن 3 سم."
+      "ar": "كتلة كبيرة في الرئة: في كتلة حجمها أكبر من 3 سم باينة في الأشعة، ولازم دكتور يشوفها."
     },
     "Nodule": {
       "en": "A small rounded opacity up to 3 cm.",
-      "ar": "عتامة صغيرة مستديرة حتى 3 سم."
+      "ar": "عقدة صغيرة في الرئة: في نقطة أو كتلة صغيرة أقل من 3 سم، ومحتاجة متابعة مع دكتور."
     },
     "Pneumonia": {
       "en": "Pattern consistent with lung infection or inflammation.",
-      "ar": "نمط يتوافق مع التهاب أو عدوى في الرئة."
+      "ar": "التهاب رئوي: شكل الأشعة بيشبه الالتهاب الرئوي، وهو عدوى في الرئة بتسبب كحة وسخونية وضيق نفس."
     },
     "Pneumothorax": {
       "en": "Air in the pleural space that may collapse the lung.",
-      "ar": "وجود هواء في الغشاء البلوري قد يسبب انكماش الرئة."
+      "ar": "هوا حوالين الرئة: في هوا متسرب حوالين الرئة بيضغط عليها، ودي حالة محتاجة تقييم طبي بسرعة."
     },
     "Consolidation": {
       "en": "Lung airspaces filled with fluid or cells.",
-      "ar": "امتلاء الحويصلات الهوائية بسوائل أو خلايا."
+      "ar": "امتلاء جزء من الرئة: جزء من الرئة مليان سائل أو خلايا بدل الهوا، فباين أبيض ومتماسك في الأشعة."
     },
     "Edema": {
       "en": "Excess fluid within the lung tissue.",
-      "ar": "زيادة السوائل داخل نسيج الرئة."
+      "ar": "سائل زيادة في الرئة: في سائل زايد جوه نسيج الرئة نفسه، وده ممكن يصعّب النفس."
     },
     "Emphysema": {
       "en": "Over-inflated lungs with damaged air sacs.",
-      "ar": "فرط انتفاخ الرئة مع تلف الحويصلات الهوائية."
+      "ar": "انتفاخ الرئة: الحويصلات الهوائية الصغيرة في الرئة اتضررت، فالرئة بقت منتفخة والنفس أصعب."
     },
     "Fibrosis": {
       "en": "Scarring and thickening of lung tissue.",
-      "ar": "تندب وتليف في نسيج الرئة."
+      "ar": "تليّف الرئة: نسيج الرئة بقى ناشف وفيه ندوب بدل ما يكون طري ومرن."
     },
     "Pleural_Thickening": {
       "en": "Thickening of the pleural lining.",
-      "ar": "سماكة في الغشاء البلوري."
+      "ar": "تسمّك الغشاء حوالين الرئة: الغشا الرقيق اللي بيغطي الرئة بقى أسمك من الطبيعي."
     },
     "Hernia": {
       "en": "Abdominal content protruding into the chest, often hiatal.",
-      "ar": "بروز محتوى بطني إلى تجويف الصدر، غالبا فتق حجابي."
+      "ar": "فتق: جزء من البطن طالع لفوق داخل الصدر من فتحة في الحجاب الحاجز."
     }
   }
 }
