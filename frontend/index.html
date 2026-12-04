@@ -425,6 +425,7 @@ tbody tr td:first-child{ font-weight: 600; }
           <thead>
             <tr>
               <th scope="col" data-i18n="colFinding">النتيجة</th>
+              <th scope="col" data-i18n="colMeaning">يعني إيه</th>
               <th scope="col" data-i18n="colStatus">الحالة</th>
             </tr>
           </thead>
@@ -504,6 +505,7 @@ const TEXT = {
     hideAll: "إخفاء كل النتائج",
     allTitle: "كل النتائج المحتملة وحالتها",
     colFinding: "النتيجة",
+    colMeaning: "يعني إيه",
     colStatus: "الحالة",
     badgeDetected: "مكتشفة",
     badgeClear: "غير مكتشفة",
@@ -547,6 +549,7 @@ const TEXT = {
     hideAll: "Hide all findings",
     allTitle: "All possible findings and their status",
     colFinding: "Finding",
+    colMeaning: "What it means",
     colStatus: "Status",
     badgeDetected: "Detected",
     badgeClear: "Not detected",
@@ -760,7 +763,7 @@ function renderResults(data){
   /* All 14 findings table */
   const all = data.all_findings || [];
   els.allBody.innerHTML = all.map((f) =>
-    "<tr><td>" + esc(nameOf(f)) + "</td><td>" + badgeHTML(!!f.detected) + "</td></tr>"
+    "<tr><td>" + esc(nameOf(f)) + "</td><td>" + esc(explanationOf(f)) + "</td><td>" + badgeHTML(!!f.detected) + "</td></tr>"
   ).join("");
 
   /* Grad-CAM (optional field) */
