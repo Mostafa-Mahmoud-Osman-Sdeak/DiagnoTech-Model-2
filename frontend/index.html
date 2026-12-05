@@ -467,6 +467,11 @@ tbody tr td:first-child{ font-weight: 600; }
 
 <script>
 "use strict";
+const PAGE_VERSION = "2026-12-05-detailed-v3";
+fetch(window.location.pathname, { cache: "no-store" }).then((r) => r.text()).then((txt) => {
+  const m = txt.match(/PAGE_VERSION = "([^"]+)"/);
+  if (m && m[1] !== PAGE_VERSION) window.location.reload();
+}).catch(() => {});
 /* =====================================================================
    ★★★  UI / UX  EDIT  ZONE  —  SETTINGS & WORDING  ★★★
    =====================================================================
