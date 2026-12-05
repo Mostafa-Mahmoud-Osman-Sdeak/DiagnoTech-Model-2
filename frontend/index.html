@@ -291,6 +291,9 @@ caption{ text-align: start; padding: var(--space-sm) var(--space-md); font-weigh
 th, td{ padding: var(--space-sm) var(--space-md); text-align: start; border-top: 1px solid var(--color-border); }
 thead th{ border-top: none; background: var(--color-teal-soft); color: var(--color-navy); font-size: var(--font-size-sm); }
 tbody tr td:first-child{ font-weight: 600; }
+.finding-details{ margin-top: var(--space-sm); border-top: 1px solid var(--color-border); padding-top: var(--space-sm); }
+.finding-details h5{ margin: 0 0 var(--space-xs); color: var(--color-teal); font-size: 1em; }
+.finding-details p{ margin: 0; line-height: 1.9; }
 
 /* Grad-CAM panel */
 .gradcam-panel{ margin-top: var(--space-lg); }
@@ -329,6 +332,12 @@ tbody tr td:first-child{ font-weight: 600; }
   .cards-grid{ grid-template-columns: 1fr; }
   table{ min-width: 0; }
   th, td{ padding: var(--space-xs) var(--space-sm); }
+  .table-wrap{ overflow-x: visible; }
+  thead{ display: none; }
+  tbody tr{ display: block; padding: var(--space-sm) 0; border-top: 1px solid var(--color-border); }
+  tbody td{ display: block; border-top: none; }
+  tbody td:first-child{ display: inline-block; font-size: 1.05em; }
+  tbody td:last-child{ display: inline-block; }
 }
 </style>
 </head>
@@ -506,7 +515,7 @@ const TEXT = {
     allTitle: "كل النتائج المحتملة وحالتها",
     colFinding: "النتيجة",
     colMeaning: "يعني إيه",
-    moreDetails: "تفاصيل أكتر عن الحالة",
+    moreDetails: "تفاصيل الحالة",
     colStatus: "الحالة",
     badgeDetected: "مكتشفة",
     badgeClear: "غير مكتشفة",
@@ -551,7 +560,7 @@ const TEXT = {
     allTitle: "All possible findings and their status",
     colFinding: "Finding",
     colMeaning: "What it means",
-    moreDetails: "More details about this finding",
+    moreDetails: "Finding details",
     colStatus: "Status",
     badgeDetected: "Detected",
     badgeClear: "Not detected",
@@ -750,7 +759,7 @@ function renderResults(data){
   els.detectedCards.innerHTML = detected.map((f) =>
     '<article class="finding-card"><h4>' + esc(nameOf(f)) + "</h4><p>" +
     esc(explanationOf(f)) + "</p>" +
-    (detailedOf(f) ? '<details class="finding-details"><summary>' + esc(t().moreDetails) + "</summary><p>" + esc(detailedOf(f)) + "</p></details>" : "") +
+    (detailedOf(f) ? '<div class="finding-details"><h5>' + esc(t().moreDetails) + "</h5><p>" + esc(detailedOf(f)) + "</p></div>" : "") +
     "</article>"
   ).join("");
   els.noFindings.hidden = detected.length > 0;
