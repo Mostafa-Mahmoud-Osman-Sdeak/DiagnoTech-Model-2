@@ -506,6 +506,7 @@ const TEXT = {
     allTitle: "كل النتائج المحتملة وحالتها",
     colFinding: "النتيجة",
     colMeaning: "يعني إيه",
+    moreDetails: "تفاصيل أكتر عن الحالة",
     colStatus: "الحالة",
     badgeDetected: "مكتشفة",
     badgeClear: "غير مكتشفة",
@@ -550,6 +551,7 @@ const TEXT = {
     allTitle: "All possible findings and their status",
     colFinding: "Finding",
     colMeaning: "What it means",
+    moreDetails: "More details about this finding",
     colStatus: "Status",
     badgeDetected: "Detected",
     badgeClear: "Not detected",
@@ -611,6 +613,7 @@ function pick(obj, base){ /* message_ar / message_en style fields */
   return obj ? (obj[base + "_" + lang] || obj[base + "_en"] || obj[base + "_ar"] || "") : "";
 }
 function explanationOf(f){ return lang === "ar" ? (f.explanation_ar || f.explanation_en || "") : (f.explanation_en || f.explanation_ar || ""); }
+function detailedOf(f){ return lang === "ar" ? (f.explanation_detailed_ar || "") : (f.explanation_detailed_en || ""); }
 function nameOf(f){ return f.display_name || f.finding || ""; }
 
 /* ---------- Language ---------- */
@@ -746,7 +749,9 @@ function renderResults(data){
   const detected = data.detected_findings || [];
   els.detectedCards.innerHTML = detected.map((f) =>
     '<article class="finding-card"><h4>' + esc(nameOf(f)) + "</h4><p>" +
-    esc(explanationOf(f)) + "</p></article>"
+    esc(explanationOf(f)) + "</p>" +
+    (detailedOf(f) ? '<details class="finding-details"><summary>' + esc(t().moreDetails) + "</summary><p>" + esc(detailedOf(f)) + "</p></details>" : "") +
+    "</article>"
   ).join("");
   els.noFindings.hidden = detected.length > 0;
 

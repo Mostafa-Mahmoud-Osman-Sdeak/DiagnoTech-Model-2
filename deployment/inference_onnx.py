@@ -64,7 +64,9 @@ class DiagnoTechOnnxPredictor:
         for i, name in enumerate(self.findings):
             all_findings.append({"finding": name, "display_name": self.display_names[i], "score": float(probs[i]),
                                  "threshold": float(self.thresholds[i]), "detected": bool(probs[i] >= self.thresholds[i]),
-                                 "explanation_en": self.explanations[name]["en"], "explanation_ar": self.explanations[name]["ar"]})
+                                 "explanation_en": self.explanations[name]["en"], "explanation_ar": self.explanations[name]["ar"],
+                                 "explanation_detailed_en": self.explanations[name].get("detailed_en", ""),
+                                 "explanation_detailed_ar": self.explanations[name].get("detailed_ar", "")})
         order = np.argsort(-ratio)
         detected = [all_findings[i] for i in order if all_findings[i]["detected"]]
         top = [all_findings[i] for i in order[:top_k]]
