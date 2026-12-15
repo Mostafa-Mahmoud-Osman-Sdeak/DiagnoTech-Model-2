@@ -1,6 +1,6 @@
-DiagnoTech Model 2 evaluation (EfficientNet-B0, image 320)
+DiagnoTech Model 2 evaluation (Ensemble B0 320 w0.35 + B3 384 w0.65, hflip TTA)
 best epoch: 7 of 30
 best val macro AUC: 0.8370
-test macro AUC: 0.8122 (baseline DenseNet121: 0.7900)
-test macro F1@0.5: 0.3008
+test macro AUC: 0.8223 (B0 alone 0.8122, B3 alone 0.8134, baseline DenseNet121 0.7900)
+test macro F1@0.5: 0.3068
 test images: 25596

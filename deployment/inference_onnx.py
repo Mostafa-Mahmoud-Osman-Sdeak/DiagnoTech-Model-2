@@ -19,7 +19,10 @@ ALLOWED_FORMATS = {"PNG", "JPEG", "MPO", "BMP", "TIFF"}
 class DiagnoTechOnnxPredictor:
     def __init__(self, project_dir=None):
         root = Path(project_dir) if project_dir else Path(__file__).resolve().parent.parent
-        self.config_dir, self.onnx_path = root / "config", root / "checkpoints" / "model.onnx"
+        self.config_dir = root / "config"
+        self.members = [(root / "checkpoints" / "model_b0.onnx", (320, 320), 0.35),
+                        (root / "checkpoints" / "model_b3.onnx", (384, 384), 0.65)]
+        self.onnx_path = self.members[0][0]
         for p in [self.onnx_path, self.config_dir / "model_config.json", self.config_dir / "thresholds.json",
                   self.config_dir / "class_labels.json"]:
             if not p.exists():
@@ -34,9 +37,12 @@ class DiagnoTechOnnxPredictor:
         self.resize = tuple(pre["resize"])
         self.mean = np.array(pre["normalize_mean"], dtype=np.float32)
         self.std = np.array(pre["normalize_std"], dtype=np.float32)
-        self.session = ort.InferenceSession(str(self.onnx_path), providers=["CPUExecutionProvider"])
-        self.input_name = self.session.get_inputs()[0].name
-        self.device = "cpu (onnx)"
+        opts = ort.SessionOptions(); opts.intra_op_num_threads = 2
+        self.sessions = []
+        for path, size, w in self.members:
+            sess = ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
+            self.sessions.append((sess, sess.get_inputs()[0].name, size, w))
+        self.device = "cpu (onnx ensemble B0+B3)"
 
     @staticmethod
     def load_image(data):
@@ -50,11 +56,18 @@ class DiagnoTechOnnxPredictor:
         return img.convert("RGB")
 
     def predict_proba(self, img):
-        x = np.asarray(img.convert("RGB").resize(self.resize, Image.BILINEAR), dtype=np.float32) / 255.0
-        x = (x - self.mean) / self.std
-        x = np.transpose(x, (2, 0, 1))[None].astype(np.float32)
-        logits = self.session.run(None, {self.input_name: x})[0][0]
-        return 1.0 / (1.0 + np.exp(-logits))
+        total = None
+        for sess, input_name, size, w in self.sessions:
+            x = np.asarray(img.convert("RGB").resize(size, Image.BILINEAR), dtype=np.float32) / 255.0
+            x = (x - self.mean) / self.std
+            x = np.transpose(x, (2, 0, 1))[None].astype(np.float32)
+            probs = []
+            for inp in (x, x[:, :, :, ::-1].copy()):
+                logits = sess.run(None, {input_name: inp})[0][0]
+                probs.append(1.0 / (1.0 + np.exp(-logits)))
+            member = (probs[0] + probs[1]) / 2.0
+            total = w * member if total is None else total + w * member
+        return total
 
     def predict(self, data, top_k=3):
         img = self.load_image(data)

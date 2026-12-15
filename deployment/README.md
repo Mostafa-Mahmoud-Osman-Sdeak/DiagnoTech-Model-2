@@ -1,6 +1,6 @@
 # DiagnoTech – Model 2
 
-Multi-label chest X-ray analysis for 14 NIH ChestX-ray14 findings using EfficientNet-B0 (PyTorch), with a Streamlit interface and a FastAPI prediction service.
+Multi-label chest X-ray analysis for 14 NIH ChestX-ray14 findings using an EfficientNet-B0 + EfficientNet-B3 ensemble (PyTorch), with a Streamlit interface and a FastAPI prediction service.
 
 > This application is an AI-assisted research tool. It is not a substitute for professional medical evaluation or a final medical diagnosis.
 

@@ -1,6 +1,6 @@
 يا جماعة، ده شغل Model 2 اللي خلصته، وده اللي هتشتغلوا عليه:
 
-الموديل اتدرب على NIH ChestX-ray14 (112,120 صورة، 14 finding) وخلص 30 Epoch، وأفضل موديل هو Epoch 7. نتائج الـ test الرسمية: Macro AUC 0.8122 وMacro F1@0.5 0.3008، والتفاصيل كلها في `summary/` و`results/`.
+الموديل اتدرب على NIH ChestX-ray14 (112,120 صورة، 14 finding) وخلص 30 Epoch، وأفضل موديل هو Epoch 7. نتائج الـ test الرسمية: Macro AUC 0.8223 (Ensemble) وMacro F1@0.5 0.3068، والتفاصيل كلها في `summary/` و`results/`.
 
 ريبو المشروع على GitHub: https://github.com/Mostafa-Mahmoud-Osman-Sdeak/DiagnoTech-Model-2
 ولينك العرض الحي على Azure: [حط لينك Azure هنا بعد النشر]

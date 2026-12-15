@@ -43,9 +43,9 @@
 ## أرقام تحفظها للعرض
 - الداتا: 112,120 صورة أشعة، 30,805 مريض، 14 مرض (NIH ChestX-ray14)
 - التقسيم على مستوى المريض: Train 77,988 / Validation 8,536 / Test 25,596
-- الشبكة: EfficientNet-B0
+- الشبكة: Ensemble من EfficientNet-B0 وEfficientNet-B3
 - التدريب: 15 Epoch، أفضل Epoch رقم 11
-- نتائج الاختبار: Macro AUC 0.8122، Macro F1@0.5 0.3008
+- نتائج الاختبار: Macro AUC 0.8223، Macro F1@0.5 0.3068
 - أقوى الأمراض: Hernia، Cardiomegaly، Emphysema
 - أضعف مرض: Pneumonia لقلة حالاته في الداتا
 - اختبارات النشر: 9 من 9 نجحت
