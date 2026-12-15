@@ -12,7 +12,7 @@ def get_predictor():
 
 
 st.markdown("<h1 style='color:#0f4c81'>DiagnoTech – Model 2</h1>", unsafe_allow_html=True)
-st.caption("Chest X-ray multi-label analysis for 14 findings · DenseNet121 · NIH ChestX-ray14")
+st.caption("Chest X-ray multi-label analysis for 14 findings · EfficientNet-B0 · NIH ChestX-ray14")
 st.warning(f"{DISCLAIMER}\n\n{DISCLAIMER_AR}")
 
 try:

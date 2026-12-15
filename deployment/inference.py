@@ -19,11 +19,11 @@ ALLOWED_FORMATS = {"PNG", "JPEG", "MPO", "BMP", "TIFF"}
 
 
 # same architecture used in training
-class DiagnoTechDenseNet(nn.Module):
+class DiagnoTechEfficientNet(nn.Module):
     def __init__(self, num_classes=14, dropout=0.3):
         super().__init__()
-        self.backbone = models.densenet121(weights=None)
-        in_features = self.backbone.classifier.in_features
+        self.backbone = models.efficientnet_b0(weights=None)
+        in_features = self.backbone.classifier[1].in_features
         self.backbone.classifier = nn.Sequential(nn.Dropout(dropout), nn.Linear(in_features, num_classes))
 
     def forward(self, x):
@@ -47,13 +47,16 @@ class DiagnoTechPredictor:
         self.thresholds = np.array([th[f] for f in self.findings], dtype=np.float32)
         pre = self.model_config["preprocessing"]
         self.image_size = pre["image_size"]
-        # same preprocessing as validation in training (resize 224 + imagenet normalize)
+        # same preprocessing as validation in training (resize 320 + imagenet normalize)
         self.transform = transforms.Compose([transforms.Resize(tuple(pre["resize"])), transforms.ToTensor(),
                                              transforms.Normalize(pre["normalize_mean"], pre["normalize_std"])])
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-        self.model = DiagnoTechDenseNet(len(self.findings), self.model_config.get("dropout", 0.3))
-        state = torch.load(self.ckpt_path, map_location=self.device, weights_only=False)
-        self.model.load_state_dict(state.get("model_state_dict", state))
+        self.model = DiagnoTechEfficientNet(len(self.findings), self.model_config.get("dropout", 0.3))
+        state = torch.load(self.ckpt_path, map_location=self.device, weights_only=True)
+        state = state.get("model_state_dict", state)
+        if state and not next(iter(state)).startswith("backbone."):
+            state = {"backbone." + k: v for k, v in state.items()}
+        self.model.load_state_dict(state)
         self.model.to(self.device).eval()
 
     # open image bytes and check the format
@@ -105,7 +108,7 @@ class DiagnoTechPredictor:
     # heatmap of the regions that pushed the score up
     def gradcam(self, img, class_idx):
         store = {}
-        layer = self.model.backbone.features.norm5
+        layer = self.model.backbone.features[-1]
         h1 = layer.register_forward_hook(lambda m, i, o: store.__setitem__("a", o))
         h2 = layer.register_full_backward_hook(lambda m, gi, go: store.__setitem__("g", go[0]))
         try:

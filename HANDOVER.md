@@ -1,9 +1,9 @@
 # تسليم Model 2 — اللي اتعمل وإزاي تكمل عليه
 
 ## اللي اتعمل وخلص
-- تدريب موديل DenseNet121 على NIH ChestX-ray14 (112,120 صورة، 14 مرض) على Kaggle GPU T4.
+- تدريب موديل EfficientNet-B0 على NIH ChestX-ray14 (112,120 صورة، 14 مرض) على Kaggle GPU T4.
   15 Epoch، أفضل Epoch رقم 11.
-- نتائج الاختبار الرسمية: Accuracy 86.87%، Macro AUC 0.7900، Macro F1 0.3124.
+- نتائج الاختبار الرسمية: Macro AUC 0.8122، Macro F1@0.5 0.3008.
   التفاصيل في `summary/` و`results/` (Metrics + Confusion Matrices + Grad-CAM).
 - API بـ FastAPI في `deployment/api.py` — التعريف الكامل في `docs/API_CONTRACT.md`.
 - واجهة منفصلة في `frontend/` (HTML/CSS/JS بس) بتكلم الـ API.

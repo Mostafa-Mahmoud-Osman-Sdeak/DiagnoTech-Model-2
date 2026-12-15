@@ -1,6 +1,6 @@
 # DiagnoTech – Model 2
 
-Multi-label chest X-ray analysis for 14 NIH ChestX-ray14 findings using DenseNet121 (PyTorch), with a Streamlit interface and a FastAPI prediction service.
+Multi-label chest X-ray analysis for 14 NIH ChestX-ray14 findings using EfficientNet-B0 (PyTorch), with a Streamlit interface and a FastAPI prediction service.
 
 > This application is an AI-assisted research tool. It is not a substitute for professional medical evaluation or a final medical diagnosis.
 
@@ -83,4 +83,4 @@ Errors: 400 invalid/empty image, 413 too large, 415 wrong content type, 503 mode
   one `/predict` test image before presenting.
 
 ## Limitations
-NIH labels are NLP-extracted and noisy; 224×224 input may miss small lesions; single-source data needs external validation; Grad-CAM is qualitative. Not a medical device.
+NIH labels are NLP-extracted and noisy; 320×320 input may miss small lesions; single-source data needs external validation; Grad-CAM is qualitative. Not a medical device.

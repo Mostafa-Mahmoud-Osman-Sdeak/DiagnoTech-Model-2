@@ -1,9 +1,9 @@
 # DiagnoTech – Model 2 (Chest X-ray AI)
 
-Multi-label chest X-ray analysis for 14 findings (DenseNet121 trained on NIH ChestX-ray14).
+Multi-label chest X-ray analysis for 14 findings (EfficientNet-B0 trained on NIH ChestX-ray14).
 Part of the DiagnoTech graduation project. Research demo only — not a medical device.
 
-**Test results:** macro ROC AUC 0.7900 · label accuracy 86.87% · macro F1 0.3124 (test set: 25,596 images)
+**Test results:** macro ROC AUC 0.8122 · macro F1@0.5 0.3008 · best val macro AUC 0.8370 (epoch 7 of 30) (test set: 25,596 images)
 
 > **الـ API فين؟** افتح ملف [`API_HERE.md`](API_HERE.md) — فيه اللينك الحي، ومكان الـ API، وإزاي تغيّر فيه أو توصّل صفحتك بيه.
 

@@ -1,9 +1,9 @@
 {
-  "image_size": 224,
+  "image_size": 320,
   "color_mode": "RGB",
   "resize": [
-    224,
-    224
+    320,
+    320
   ],
   "normalize_mean": [
     0.485,
