@@ -16,7 +16,7 @@ else:
 MAX_BYTES = 15 * 1024 * 1024
 ALLOWED_TYPES = {"image/png", "image/jpeg", "image/jpg", "image/bmp", "image/tiff"}
 
-app = FastAPI(title="DiagnoTech Model 2 API", version="1.0.0",
+app = FastAPI(title="RespiraAI Model 2 API", version="1.0.0",
               description="Multi-label chest X-ray analysis (14 findings). " + DISCLAIMER)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 

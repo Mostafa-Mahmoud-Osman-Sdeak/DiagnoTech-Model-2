@@ -2,7 +2,7 @@
 import streamlit as st
 from inference import DiagnoTechPredictor, DISCLAIMER, DISCLAIMER_AR
 
-st.set_page_config(page_title="DiagnoTech – Chest X-ray AI", page_icon="🩻", layout="wide")
+st.set_page_config(page_title="RespiraAI – Chest X-ray AI", page_icon="🩻", layout="wide")
 
 
 # load model once and keep it in cache
@@ -11,7 +11,7 @@ def get_predictor():
     return DiagnoTechPredictor()
 
 
-st.markdown("<h1 style='color:#0f4c81'>DiagnoTech – Model 2</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='color:#0f4c81'>RespiraAI – Model 2</h1>", unsafe_allow_html=True)
 st.caption("Chest X-ray multi-label analysis for 14 findings · EfficientNet-B0+B3 Ensemble · NIH ChestX-ray14")
 st.warning(f"{DISCLAIMER}\n\n{DISCLAIMER_AR}")
 
